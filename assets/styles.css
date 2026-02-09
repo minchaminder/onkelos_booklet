@@ -1,0 +1,119 @@
+/* Onkelos booklet – RTL, Hebrew, running header (parsha · perek) */
+
+/* Optional: add assets/fonts/HADASAH.TTF and uncomment for custom Hebrew font */
+/* @font-face {
+    font-family: 'Hadasah';
+    src: url('../fonts/HADASAH.TTF');
+    font-weight: normal;
+} */
+
+@page {
+    size: 5.5in 8.5in;
+    margin: 0.7in 0.5in 0.8in 0.5in;
+    @top-center {
+        content: element(bookHeader);
+        font-size: 9pt;
+        color: #555;
+    }
+    @bottom-center {
+        content: element(pageFooter);
+    }
+}
+
+body {
+    direction: rtl;
+    font-family: 'David', 'Times New Roman', 'Frank Ruhl Libre', serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+:root {
+    --header-color: #2c1810;
+    --accent: #6b4423;
+}
+
+/* Running header (parsha · perek) – hidden from flow, used in @top-center */
+.running-header {
+    position: running(bookHeader);
+    font-size: 9pt;
+    color: var(--header-color);
+    text-align: center;
+    width: 100%;
+}
+
+/* Page footer with page number */
+#page-footer {
+    position: running(pageFooter);
+    width: 100%;
+    text-align: center;
+    padding-top: 8px;
+}
+.page-num::before {
+    content: counter(page);
+    font-weight: bold;
+    color: var(--header-color);
+    font-size: 10pt;
+}
+
+/* Cover */
+.cover-page {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 2in;
+}
+.cover-title {
+    font-size: 28pt;
+    margin-bottom: 0.3em;
+    color: var(--header-color);
+}
+.cover-subtitle {
+    font-size: 14pt;
+    color: var(--accent);
+    margin-bottom: 1.5em;
+}
+.cover-source {
+    font-size: 10pt;
+    color: #666;
+}
+
+/* Perek block */
+.perek-block {
+    page-break-inside: avoid;
+    margin-bottom: 1.2em;
+}
+
+.perek-title {
+    font-size: 14pt;
+    font-weight: bold;
+    color: var(--header-color);
+    margin-bottom: 0.4em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid #ddd;
+}
+
+.perek-content {
+    text-align: right;
+    margin-bottom: 0.6em;
+}
+
+/* Verse lines from Wikisource (Aramaic) */
+.onkelos-text p {
+    margin: 0.2em 0;
+    text-indent: 0;
+}
+.onkelos-text {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Next perek indicator – appears at end of each perek before the next */
+.next-perek-indicator {
+    font-size: 9pt;
+    color: var(--accent);
+    font-weight: bold;
+    margin-top: 0.5em;
+    padding-top: 0.3em;
+    border-top: 1px dotted #ccc;
+}

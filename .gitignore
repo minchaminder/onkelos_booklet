@@ -1,0 +1,9 @@
+# Output
+output/*.pdf
+output/onkelos_debug.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

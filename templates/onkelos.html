@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>תרגום אונקלוס – מהדורת תאג׳</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <!-- Running header: parsha and perek (set at start of each perek block) -->
+    <div id="page-footer">
+        <div class="footer-content">
+            <span class="page-num"></span>
+        </div>
+    </div>
+
+    <!-- Cover -->
+    <div class="cover-page">
+        <h1 class="cover-title">תַּרְגּוּם אוֹנְקְלוֹס</h1>
+        <p class="cover-subtitle">מְהַדּוּרַת הַתָּאג׳</p>
+        <p class="cover-source">מְקוֹר: וִיקִיטֶקְסְט (he.wikisource.org)</p>
+    </div>
+
+    <!-- Content: each block is one perek with header (parsha · perek) and next-perek indicator -->
+    {% for block in blocks %}
+    <div class="perek-block" id="p-{{ block.book_slug }}-{{ block.parsha_slug }}-{{ block.perek_num }}">
+        <!-- Running header for this perek (parsha + perek) -->
+        <div class="running-header" style="position: running(bookHeader);">
+            {{ block.parsha_he }} · פֶּרֶק {{ block.perek_he }}
+        </div>
+        <h2 class="perek-title">פֶּרֶק {{ block.perek_he }}</h2>
+        <div class="perek-content onkelos-text">
+            {{ block.content | safe }}
+        </div>
+        {% if block.next_perek_he %}
+        <div class="next-perek-indicator">הַבָּא: {{ block.next_perek_he }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+</html>
